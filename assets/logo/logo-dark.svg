@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 164" role="img" aria-labelledby="logo-dark-title">
+  <title id="logo-dark-title">The Oil Jar</title>
+  <defs>
+    <style>
+      .wordmark {
+        font-family: 'Montserrat', 'Avenir Next', 'Segoe UI', system-ui, -apple-system, sans-serif;
+        font-weight: 600;
+        fill: #FFFBF3;
+      }
+      .eyebrow {
+        font-family: 'Montserrat', 'Avenir Next', 'Segoe UI', system-ui, -apple-system, sans-serif;
+        font-weight: 600;
+        font-size: 16px;
+        letter-spacing: 0.38em;
+        fill: #F8B838;
+      }
+    </style>
+  </defs>
+
+  <!-- Refined Lifted Sage Accent Rule cleanly beneath jar foot -->
+  <rect x="40" y="148" width="460" height="4.5" rx="2.25" fill="#9BB3A1" opacity="0.6"/>
+
+  <!-- Left Wordmark: THE / OIL -->
+  <text x="142" y="47" text-anchor="middle" class="eyebrow">THE</text>
+  <text x="200" y="112" text-anchor="end" class="wordmark" font-size="66" letter-spacing="0.06em">OIL</text>
+
+  <!-- Symmetrical Luminous Amphora Jar + Golden Oil Wave (pops on #083335 and #2A7050) -->
+  <g transform="translate(220, 10) scale(0.84)">
+    <!-- Upper Jar Body (Lifted Terracotta Clay #CC7B3E) -->
+    <path fill="#CC7B3E" d="M24,6 C20,6 18,9 20,12 C23,16 32,20 35,23 C36,24 35,26 33,27 C17,33 11,48 13,66 C13.5,70 14,73.5 14.5,76 C28,64 46,60 63,68 C78,75 93,76 105.5,64 C107,52 106,38 92,29 C87,26 84,24 85,23 C88,20 97,16 100,12 C102,9 100,6 96,6 Z"/>
+    <!-- Subtle Warm Lip Highlight for crispness on deep green -->
+    <path fill="none" stroke="#FFFBF3" stroke-opacity="0.32" stroke-width="2" stroke-linecap="round" d="M29,11 L91,11"/>
+
+    <!-- Lower Jar Body (Lifted Terracotta Clay #CC7B3E) -->
+    <path fill="#CC7B3E" d="M101.5,84 C88,97 71,99 54,90 C40,83 27,83 18.5,93 C24,114 35,129 44,138 C45.5,139.5 44,142 42,143 C41,143.5 41,145.5 42.5,146.5 C52,150.5 68,150.5 77.5,146.5 C79,145.5 79,143.5 78,143 C76,142 74.5,139.5 76,138 C85,129 95.5,111 101.5,84 Z"/>
+
+    <!-- Flowing Golden Oil Wave (#F8B838) -->
+    <path fill="#F8B838" d="M109.5,56 C107,71 93,85 75,86 C64,86.5 55,82 47,78.5 C34,73 20,76 12.5,89 C10.5,92.5 9,97 10.5,102 C11.5,105.5 15,106.5 17,102.5 C19.5,97 23,92.5 27.5,89.5 C35.5,84 46,85.5 56,90.5 C72,98.5 91,96 103.5,80.5 C110,72 112,63 111,56 Z"/>
+  </g>
+
+  <!-- Right Wordmark: JAR -->
+  <text x="340" y="112" text-anchor="start" class="wordmark" font-size="66" letter-spacing="0.06em">JAR</text>
+</svg>
