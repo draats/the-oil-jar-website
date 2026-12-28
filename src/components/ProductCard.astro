@@ -1,0 +1,57 @@
+---
+import type { Product } from '../data/products';
+
+interface Props {
+  product: Product;
+}
+
+const { product } = Astro.props;
+const sizePillClass = product.category === 'skincare' ? 'pill--ink' : 'pill--emerald';
+const searchText = `${product.name} ${product.subtitle} ${product.latinName} ${product.shortDesc} ${product.ingredients} ${product.categoryLabel}`.toLowerCase();
+---
+
+<article
+  class="product-card"
+  data-product-card
+  data-product-id={product.id}
+  data-category={product.category}
+  data-search={searchText}
+  data-name={product.name}
+  data-subtitle={product.subtitle}
+  data-category-label={product.categoryLabel}
+  data-size={product.size}
+  data-price={product.priceDisplay}
+  data-latin={product.latinName}
+  data-image={product.image}
+  data-desc={product.shortDesc}
+  data-ingredients={product.ingredients}
+  data-directions={product.directions}
+  data-safety={product.safety}
+>
+  <div class="product-card__media">
+    <img
+      src={product.image}
+      alt={`${product.name} ${product.subtitle}`}
+      loading="lazy"
+      width="600"
+      height="450"
+    />
+    {product.badge && (
+      <span class="pill pill--gold product-card__badge">{product.badge}</span>
+    )}
+    <span class={`pill ${sizePillClass} product-card__size`}>{product.size}</span>
+  </div>
+  <div class="product-card__body">
+    <div class="product-card__cat">{product.categoryLabel}</div>
+    <h3 class="product-card__title">{product.name}</h3>
+    <div class="product-card__subtitle">{product.subtitle}</div>
+    <div class="product-card__latin">{product.latinName}</div>
+    <p class="product-card__desc">{product.shortDesc}</p>
+    <div class="product-card__footer">
+      <span class="product-card__price">{product.priceDisplay}</span>
+      <button type="button" class="btn btn--primary btn--sm" data-open-product>
+        Quick View
+      </button>
+    </div>
+  </div>
+</article>

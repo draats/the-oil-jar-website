@@ -1,20 +1,39 @@
-# OS / Finder / Explorer metadata
+# Astro & Node build output
+dist/
+.astro/
+node_modules/
+
+# OS / Editor metadata
 .DS_Store
 Thumbs.db
 desktop.ini
-
-# Editor / IDE settings
 .vscode/
 .idea/
 *.swp
 *.swo
 
-# Local secrets & environment files
+# Local secrets & server-only configs
 .env
 .env.*
+*.private.php
+*.private.json
 *.pem
 *.key
 
-# Logs & temporary files
+# Logs & temp files
 *.log
 *.tmp
+
+# Impeccable ephemeral files (keep PRODUCT.md, DESIGN.md & .impeccable/config.json tracked)
+**/.impeccable/config.local.json
+**/.impeccable/hook.cache.json
+**/.impeccable/hook.pending.json
+**/.impeccable/*.png
+**/.impeccable/review/
+**/.impeccable/questions/
+**/.impeccable/live/server.json
+**/.impeccable/live/sessions/
+**/.impeccable/live/previews/
+**/.impeccable/live/annotations/
+**/.impeccable/live/cache/
+**/.impeccable/live/*.png

@@ -1,0 +1,68 @@
+---
+interface Props {
+  activePath: string;
+}
+
+const { activePath } = Astro.props;
+
+const navItems = [
+  { href: '/', label: 'Home' },
+  { href: '/catalog/', label: 'Apothecary' },
+  { href: '/workshops/', label: 'Workshops' },
+  { href: '/about/', label: 'Our Story' },
+  { href: '/mentor/', label: 'Oilgrow & Denise' },
+  { href: '/brand-kit/', label: 'Logo Kit' },
+];
+
+const isCurrent = (href: string) => {
+  const norm = (p: string) => (p === '/' ? '/' : p.replace(/\/+$/, '') + '/');
+  return norm(activePath) === norm(href);
+};
+---
+
+<div class="top-bar">
+  Handcrafted in Pretoria · Official <a href="https://oilgrow.co.za/" target="_blank" rel="noopener">Oilgrow</a> Distributor · WhatsApp <a href="https://wa.me/27825732527" target="_blank" rel="noopener" class="tabular">082 573 2527</a>
+</div>
+
+<header class="site-header">
+  <div class="container site-header__inner">
+    <a class="brand-link" href="/" aria-label="The Oil Jar home">
+      <img class="brand-logo" src="/assets/logo/logo-light.svg" alt="The Oil Jar" width="162" height="48" />
+    </a>
+    <button
+      type="button"
+      class="menu-toggle"
+      aria-expanded="false"
+      aria-controls="primary-nav"
+      aria-label="Open navigation menu"
+    >
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+        <line x1="3" y1="6" x2="21" y2="6" />
+        <line x1="3" y1="12" x2="21" y2="12" />
+        <line x1="3" y1="18" x2="21" y2="18" />
+      </svg>
+    </button>
+    <nav id="primary-nav" class="site-nav" aria-label="Main navigation">
+      <ul class="site-nav__list">
+        {navItems.map((item) => (
+          <li>
+            <a
+              class="site-nav__link"
+              href={item.href}
+              aria-current={isCurrent(item.href) ? 'page' : undefined}
+            >
+              {item.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+      <a
+        class="btn btn--primary btn--sm"
+        href="/contact/"
+        aria-current={isCurrent('/contact/') ? 'page' : undefined}
+      >
+        Enquire
+      </a>
+    </nav>
+  </div>
+</header>

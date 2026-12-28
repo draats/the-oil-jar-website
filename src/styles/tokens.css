@@ -1,0 +1,69 @@
+/* ==========================================================================
+   The Oil Jar — Official Botanical Apothecary Design Tokens
+   Pinned to match physical product packaging labels (see DESIGN.md).
+   Balance Rule: ~60% Warm Cream · ~30% Deep Forest Ink / Pine Emerald · ~10% Accents
+   ========================================================================== */
+
+:root {
+  /* Official Brand Palette */
+  --color-ink: #083335;             /* Deep Forest Ink: primary dark text & dark surfaces */
+  --color-emerald: #2A7050;         /* Pine Emerald: signature green, CTAs, dark panels */
+  --color-emerald-dark: #1E543B;    /* Deeper Pine Emerald for high-contrast accents */
+  --color-sage: #809686;            /* Logo Sage: subtle borders, dividers, botanical line */
+  --color-cream: #FFFBF3;           /* Warm Cream: primary canvas & reverse text */
+  --color-cream-alt: #F6EFE2;       /* Warm Linen: alternating section tint */
+  --color-surface: #FFFFFF;         /* Crisp white card surface */
+  --color-terracotta: #985828;      /* Terracotta Clay: warm brand accent */
+  --color-terracotta-lift: #CC7B3E; /* Lifted clay on dark green panels */
+  --color-gold: #F8B838;            /* Golden Oil: highlight CTA on dark panels */
+  --color-gold-soft: #FDF3DC;       /* Soft golden wash */
+  --color-error: #A63329;           /* Accessible brick error text */
+  --color-error-bg: #FDECEB;
+
+  /* Borders */
+  --border-subtle: rgba(8, 51, 53, 0.13);
+  --border-sage: rgba(128, 150, 134, 0.48);
+  --border-emerald: rgba(42, 112, 80, 0.38);
+
+  /* Typography System (self-hosted WOFF2 in public/fonts/) */
+  --font-heading: "Montserrat", "Avenir Next", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-accent: "Lora", Georgia, "Times New Roman", serif;
+  --font-body: "Lato", "Segoe UI", system-ui, -apple-system, sans-serif;
+
+  /* Fluid Type Scale */
+  --text-xs: 0.75rem;   /* 12px floor for crisp functional labels */
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-md: 1.125rem;
+  --text-lg: clamp(1.2rem, 1.8vw, 1.45rem);
+  --text-xl: clamp(1.6rem, 2.8vw, 2.25rem);
+  --text-2xl: clamp(2.1rem, 4.2vw, 3.2rem);
+
+  /* Spacing Scale */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4.5rem;
+
+  /* Layout */
+  --container-max: 1180px;
+  --container-narrow: 840px;
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 22px;
+  --radius-pill: 999px;
+
+  /* Neutral Elevation Shadows (no colored glow halos) */
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 10px 26px rgba(0, 0, 0, 0.08);
+  --shadow-lg: 0 18px 42px rgba(0, 0, 0, 0.13);
+
+  /* Motion */
+  --ease-calm: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 180ms;
+  --duration-base: 260ms;
+}

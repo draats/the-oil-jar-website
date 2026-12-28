@@ -1,0 +1,37 @@
+---
+// Native modal <dialog> following Modern Web Guidance (closedby="any", overscroll containment)
+---
+
+<dialog id="product-dialog" class="product-dialog" closedby="any" aria-labelledby="dialog-title">
+  <div class="product-dialog__layout">
+    <div class="product-dialog__media">
+      <img id="dialog-img" src="/assets/images/hero-apothecary.jpg" alt="" width="600" height="450" />
+    </div>
+    <div class="product-dialog__content">
+      <form method="dialog">
+        <button type="submit" class="dialog-close" aria-label="Close product details" autofocus>×</button>
+      </form>
+      <div id="dialog-cat" class="product-card__cat"></div>
+      <h2 id="dialog-title" class="dialog-title"></h2>
+      <div id="dialog-subtitle" class="product-card__subtitle"></div>
+      <div id="dialog-latin" class="product-card__latin"></div>
+      <p id="dialog-desc" style="font-size:0.94rem;"></p>
+      <p id="dialog-price" class="tabular" style="font-weight:700; color:var(--color-ink); margin-bottom:0.25rem;"></p>
+      <div class="dialog-detail">
+        <strong>Ingredients</strong>
+        <span id="dialog-ingredients"></span>
+      </div>
+      <div class="dialog-detail">
+        <strong>Directions for use</strong>
+        <span id="dialog-directions"></span>
+      </div>
+      <div class="dialog-warning">
+        <strong>Note:</strong> <span id="dialog-safety"></span>
+      </div>
+      <div class="btn-group mt-5">
+        <a id="dialog-enquire" href="/contact/" class="btn btn--primary btn--sm">Enquire on Website</a>
+        <a id="dialog-whatsapp" href="https://wa.me/27825732527" target="_blank" rel="noopener" class="btn btn--whatsapp btn--sm">Order on WhatsApp</a>
+      </div>
+    </div>
+  </div>
+</dialog>

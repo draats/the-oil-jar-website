@@ -1,0 +1,67 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ProductCard from '../components/ProductCard.astro';
+import ProductDialog from '../components/ProductDialog.astro';
+import { products } from '../data/products';
+
+const totalCount = products.length;
+---
+
+<BaseLayout
+  title="Apothecary Catalogue | The Oil Jar"
+  description="Explore pure essential oils, 10ml wellness rollers, natural anti-ageing skin serum, LipFix balm, and handmade cold-process soaps crafted by The Oil Jar in Pretoria."
+  whatsappText="Hi Nicolette! I have a question about a product in the catalogue."
+>
+  <section class="page-hero">
+    <div class="container page-hero__inner">
+      <h1>The Apothecary <span class="serif-italic">Catalogue</span></h1>
+      <p class="lead">
+        Browse our 100% pure wellness rollers, restorative skincare, artisan cold-process soaps, and single essential oils sourced through <a href="https://oilgrow.co.za/" target="_blank" rel="noopener">Oilgrow</a>. Select any product for full ingredients, usage tips, and easy ordering via enquiry form or WhatsApp.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="catalog-controls" role="region" aria-label="Filter products">
+        <div class="filter-pills">
+          <button type="button" class="filter-pill" data-category="all" aria-pressed="true">All</button>
+          <button type="button" class="filter-pill" data-category="rollers" aria-pressed="false">Wellness Rollers</button>
+          <button type="button" class="filter-pill" data-category="skincare" aria-pressed="false">Skincare &amp; Balm</button>
+          <button type="button" class="filter-pill" data-category="soaps" aria-pressed="false">Artisan Soaps</button>
+          <button type="button" class="filter-pill" data-category="essential-oils" aria-pressed="false">Pure Oils &amp; Carriers</button>
+        </div>
+        <div class="search-box">
+          <svg class="search-box__icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="11" cy="11" r="8" />
+            <path d="m21 21-4.3-4.3" />
+          </svg>
+          <label for="catalog-search" class="visually-hidden">Search products or ingredients</label>
+          <input type="search" id="catalog-search" placeholder="Search oils, notes, ingredients…" />
+        </div>
+      </div>
+
+      <p id="catalog-count" class="muted tabular" style="font-size:0.9rem; margin-bottom:var(--space-4);" aria-live="polite">
+        Showing {totalCount} products
+      </p>
+
+      <div id="catalog-grid" class="grid-products">
+        {products.map((product) => (
+          <ProductCard product={product} />
+        ))}
+      </div>
+
+      <div id="catalog-empty" class="empty-state mt-5" hidden>
+        <h2>No matching botanicals found</h2>
+        <p class="muted" style="margin-inline:auto;">Try clearing your search or choosing another category.</p>
+        <button type="button" class="btn btn--secondary btn--sm" id="reset-catalog">Show all products</button>
+      </div>
+
+      <div class="note-banner mt-7">
+        <strong>Gentle Apothecary Note:</strong> All product descriptions reflect traditional aromatherapy and cosmetic skincare care. Essential oils should always be diluted before topical use and kept out of reach of children. Looking for something bespoke? WhatsApp Nicolette on <a href="https://wa.me/27825732527" target="_blank" rel="noopener" class="tabular"><strong>082 573 2527</strong></a>.
+      </div>
+    </div>
+  </section>
+
+  <ProductDialog />
+</BaseLayout>

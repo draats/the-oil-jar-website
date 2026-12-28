@@ -1,68 +1,59 @@
-# Deploying The Oil Jar (`theoiljar.co.za`) to `domains.co.za`
+# Deploying The Oil Jar (`https://theoiljar.co.za`)
 
-This website is built as a fast, zero-database static site (plus one optional PHP contact handler) so it runs effortlessly on **any** `domains.co.za` cPanel hosting package.
-
----
-
-## Part 1: One-Time `domains.co.za` cPanel Setup
-
-1. **Log in to your `domains.co.za` dashboard** → open your hosting service → click **Login to cPanel**.
-2. **Create your business email address:**
-   - Go to **Email** → **Email Accounts** → **Create**.
-   - Create `info@theoiljar.co.za` (this matches `contact-handler.php`).
-   - *(Optional)* Set up **Forwarders** so a copy of every email to `info@theoiljar.co.za` also lands in Nicolette's everyday Gmail/personal inbox.
-3. **Verify free HTTPS (SSL):**
-   - Go to **Security** → **SSL/TLS Status**.
-   - Select `theoiljar.co.za` and `www.theoiljar.co.za` → click **Run AutoSSL**.
-   - Once active, your site will load securely at `https://theoiljar.co.za/`.
-4. **Add HTTPS redirect (recommended):**
-   - In **Domains** → enable **Force HTTPS Redirect** next to `theoiljar.co.za`.
+This website is built with **Astro** (static HTML/CSS/self-hosted fonts), synced with an **Excel-friendly CSV product spreadsheet** (`catalog/products.csv`), versioned in your **private GitHub repo** (`draats/the-oil-jar-website`), and configured to deploy cleanly to **Domains.co.za** LiteSpeed/cPanel hosting.
 
 ---
 
-## Part 2: 3 Ways to Publish & Automate Updates
+## 1. Editing Products & Prices in Excel (Easiest Workflow)
 
-### Option A — Easiest First Upload (Manual, 2 minutes)
-1. Zip the **contents** of `the-oil-jar` (so `index.html` sits at the root of the zip, not inside an extra subfolder).
-2. In cPanel → **File Manager** → open `public_html`.
-3. Click **Upload**, upload the zip, then right-click → **Extract**.
-4. Visit `https://theoiljar.co.za/`!
+Open **`catalog/products.csv`** directly in **Microsoft Excel** (it is saved as UTF-8 with BOM so characters open cleanly).
 
-### Option B — Automatic Updates via GitHub Actions (Recommended!)
-Every time you or I push a change to GitHub, `.github/workflows/deploy-cpanel.yml` automatically uploads updated files to `domains.co.za` over FTPS — no manual zipping or dragging files.
-
-**How to connect it once:**
-1. Create a private GitHub repository and push this folder to `main`.
-2. In cPanel → **Files** → **FTP Accounts** → create a dedicated FTP account scoped to `public_html` (e.g., `deploy@theoiljar.co.za`).
-3. In your GitHub repo → **Settings** → **Secrets and variables** → **Actions**, add 3 secrets:
-   - `FTP_SERVER` → `ftp.theoiljar.co.za` (or your cPanel server hostname)
-   - `FTP_USERNAME` → your FTP username (e.g., `deploy@theoiljar.co.za`)
-   - `FTP_PASSWORD` → your FTP password
-4. Push to `main` — GitHub Actions deploys your site automatically!
-
-> **Note on security:** Never paste your cPanel or FTP passwords into chat. Always store them in GitHub Secrets or your own password manager.
-
-### Option C — cPanel Git™ Version Control
-In cPanel → **Files** → **Git™ Version Control**, you can also clone your GitHub repo directly onto the server and click **Update from Remote** / **Deploy HEAD Commit** whenever you want to publish updates.
-
----
-
-## Part 3: Everyday Updates After Going Live
-
-| What you want to change | Which file to edit |
+| Column | What to enter |
 | :--- | :--- |
-| Add/edit products, prices, or ingredients | `data/products.js` |
-| Update workshop dates, venues, or prices | `data/workshops.js` |
-| Add Nicolette's portrait photo | Save image as `assets/images/nicolette.jpg` and swap the placeholder block in `about.html` |
-| Update Dr. Denise's interview quotes | Edit the Q&A text blocks in `mentor.html` |
-| Change brand colours or fonts | `css/tokens.css` |
-| Download polished SVG / print PNG logos | Open `brand-kit.html` in your browser and click **Download** |
+| `id` | Unique short slug (no spaces), e.g. `pimple-precision-roller` |
+| `name`, `subtitle` | Display name & italic descriptor (`Pimple Precision`, `Roller`) |
+| `category` | Must be one of: `rollers`, `skincare`, `soaps`, `essential-oils` |
+| `priceZar` | Plain number in Rand, e.g. `120` or `145.50` (leave blank for *"Enquire for price"*) |
+| `priceNote` | Optional custom label overriding `priceZar` (e.g. `R60 (Workshop / Single)`) |
+| `inStock` / `featured` | `true` or `false` (`featured=true` shows up to 4 items on the Home page) |
+| `image` | Path inside `public/`, e.g. `/assets/images/hero-apothecary.jpg` |
+
+Save as **CSV UTF-8**, commit & push (or ask me to rebuild/push), and Astro validates every row automatically before building.
 
 ---
 
-## Part 4: Testing Your Contact Form Live
-Once uploaded to `public_html` and `info@theoiljar.co.za` is created:
-1. Open `https://theoiljar.co.za/contact.html`.
-2. Submit a test enquiry.
-3. Confirm it arrives in `info@theoiljar.co.za` (check spam once if needed).
-4. Notice every product and workshop also includes a direct **WhatsApp (`082 573 2527`)** button as an instant backup!
+## 2. Canonical Domain: `theoiljar.co.za` (with or without `www`?)
+
+- **Canonical URL:** `https://theoiljar.co.za` (clean, short, no `www`).
+- **What happens if someone types `www.theoiljar.co.za`?** Your `public/.htaccess` file automatically redirects **both** `http://` and `www.theoiljar.co.za` straight to **`https://theoiljar.co.za`** in a single 301 hop — so every visitor lands on the exact same secure URL.
+
+---
+
+## 3. Staging Subdomain vs. Direct `public_html`
+
+| Option | Pros | Cons |
+| :--- | :--- | :--- |
+| **Staging Subdomain** (e.g. `staging.theoiljar.co.za`) | Safe private test link to share with Nicolette & Denise on phones before anyone else sees it; lets you test email & SSL first. | 2 minutes extra one-time cPanel setup to create the subdomain. |
+| **Direct to `public_html`** (`theoiljar.co.za`) | Simplest setup — one target, live immediately on the main domain. | Visitors see work-in-progress placeholders until you finish adding photos, prices, and Denise's quotes. |
+
+---
+
+## 4. One-Time Domains.co.za cPanel Setup (Later This Week)
+
+1. Log in to **Domains.co.za** → open **cPanel**.
+2. **Email:** Go to **Email Accounts → Create** and create **`info@theoiljar.co.za`** *(optionally add a Forwarder to Nicolette's personal Gmail)*.
+3. **Free SSL (HTTPS):** Go to **SSL/TLS Status** → select `theoiljar.co.za` and `www.theoiljar.co.za` → click **Run AutoSSL**.
+4. **Scoped FTP Account (for GitHub Actions):** Go to **FTP Accounts** → create `deploy@theoiljar.co.za` pointing to `public_html` (or your staging subdomain folder).
+
+---
+
+## 5. Connecting Automatic GitHub Actions Deployment
+
+1. In GitHub (`draats/the-oil-jar-website`) → **Settings → Secrets and variables → Actions**, add 4 secrets:
+   - `FTP_SERVER` → `ftp.theoiljar.co.za` (or your cPanel server hostname)
+   - `FTP_USERNAME` → e.g. `deploy@theoiljar.co.za`
+   - `FTP_PASSWORD` → your FTP password
+   - `FTP_SERVER_DIR` → `./` (when using a dedicated FTP account scoped to `public_html` or staging)
+2. Open `.github/workflows/deploy.yml` and uncomment the `push:` lines so every push to `main` builds Astro in the cloud and uploads `dist/` automatically — while keeping `.well-known/` (SSL renewals), `cgi-bin/`, and `api/config.private.php` untouched.
+
+> **Never paste FTP, cPanel, or email passwords into chat or commit them to Git.** Always store them in GitHub Secrets or on the server only.

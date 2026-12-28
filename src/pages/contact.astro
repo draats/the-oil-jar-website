@@ -1,0 +1,162 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Contact & Enquiries | The Oil Jar"
+  description="Enquire about essential oils, wellness rollers, skincare, upcoming Pretoria workshops, or personalised party bookings with Nicolette at The Oil Jar."
+  whatsappText="Hi Nicolette! I would love to chat about The Oil Jar."
+>
+  <section class="page-hero">
+    <div class="container page-hero__inner">
+      <h1>Enquiries &amp; <span class="serif-italic">warm conversations</span></h1>
+      <p class="lead">
+        Ask about a product, check Oilgrow oil availability, reserve your seat at a Pretoria workshop, or plan a personalised blending party with friends.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="grid-2" style="align-items:start; gap:clamp(2rem, 4vw, 3.5rem);">
+        <!-- Contact Form -->
+        <div class="form-card">
+          <h2 style="font-size:1.35rem; margin-bottom:0.4rem;">Send an Enquiry</h2>
+          <p class="muted" style="font-size:0.92rem; margin-bottom:var(--space-5);">Fields marked with * are required. Nicolette replies personally.</p>
+
+          <form id="enquiry-form" action="/api/contact.php" method="POST" novalidate>
+            <input type="text" name="website" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true" />
+
+            <div class="form-grid">
+              <div class="field">
+                <label for="enquiry-name">Your Name *</label>
+                <span id="name-hint" class="hint">First and last name</span>
+                <input type="text" id="enquiry-name" name="name" required autocomplete="name" aria-describedby="name-hint" data-error="name-error" />
+                <div id="name-error" class="error-msg">
+                  <span role="img" aria-label="Error">!</span> Please enter your name so we know who to reply to.
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="enquiry-phone">Phone / WhatsApp</label>
+                <span id="phone-hint" class="hint">Optional, e.g. 082 573 2527</span>
+                <input type="tel" id="enquiry-phone" name="phone" autocomplete="tel" aria-describedby="phone-hint" />
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="enquiry-email">Email Address *</label>
+              <span id="email-hint" class="hint">Format: you@example.com</span>
+              <input type="email" id="enquiry-email" name="email" required autocomplete="email" aria-describedby="email-hint" data-error="email-error" />
+              <div id="email-error" class="error-msg">
+                <span role="img" aria-label="Error">!</span> Enter a valid email address in the format you@example.com.
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="enquiry-type">Enquiry Type</label>
+              <select id="enquiry-type" name="enquiry_type">
+                <option value="Product Order Enquiry">Product Order Enquiry</option>
+                <option value="Workshop Booking">Workshop Booking</option>
+                <option value="Private Party Workshop">Private Party Workshop</option>
+                <option value="Oilgrow Essential Oils">Oilgrow Essential Oils</option>
+                <option value="General Question">General Question</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="enquiry-item">Product or Workshop</label>
+              <input type="text" id="enquiry-item" name="item" placeholder="e.g. Pimple Precision Roller (10ml)" />
+            </div>
+
+            <div class="field">
+              <label for="enquiry-message">Message *</label>
+              <textarea id="enquiry-message" name="message" required placeholder="Tell us what you are looking for, quantities, or preferred workshop dates…" data-error="message-error"></textarea>
+              <div id="message-error" class="error-msg">
+                <span role="img" aria-label="Error">!</span> Please include a short message before sending.
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn--primary">Send Enquiry</button>
+            <div id="form-status" class="form-status" hidden role="status" aria-live="polite"></div>
+          </form>
+        </div>
+
+        <!-- Direct Info Column -->
+        <div>
+          <div class="card" style="background:var(--color-emerald); color:var(--color-cream); border-color:var(--color-emerald); margin-bottom:var(--space-5);">
+            <div class="card__body">
+              <h2 style="color:var(--color-cream); font-size:1.15rem; margin-bottom:0.5rem;">Chat directly on WhatsApp</h2>
+              <p style="color:var(--color-cream);">For the fastest reply on stock checks, workshop RSVPs, or choosing the right oil blend for your family.</p>
+              <p class="tabular" style="font-size:1.3rem; font-weight:700; color:var(--color-gold); margin-bottom:var(--space-4);">082 573 2527</p>
+              <a class="btn btn--gold btn--sm" href="https://wa.me/27825732527?text=Hi%20Nicolette!%20I%20would%20love%20to%20chat%20about%20The%20Oil%20Jar." target="_blank" rel="noopener">Open WhatsApp Chat</a>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card__body">
+              <h2 style="font-size:1.05rem; margin-bottom:0.5rem;">Where &amp; How We Serve</h2>
+              <ul class="check-list">
+                <li>
+                  <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                  <span><strong>Location:</strong> Pretoria, Gauteng, South Africa</span>
+                </li>
+                <li>
+                  <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                  <span><strong>Workshops:</strong> Bloom Botanics (Kolonnade) &amp; private home venues</span>
+                </li>
+                <li>
+                  <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                  <span><strong>Email:</strong> <a href="mailto:info@theoiljar.co.za">info@theoiljar.co.za</a></span>
+                </li>
+                <li>
+                  <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                  <span><strong>Collection &amp; Courier:</strong> Local Pretoria collection &amp; SA courier options on request</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ Accordion -->
+  <section class="section section--alt">
+    <div class="container container--narrow">
+      <section class="accordion" aria-labelledby="faq-heading">
+        <div class="section-header" style="margin-bottom:var(--space-5);">
+          <h2 id="faq-heading">Frequently Asked <span class="serif-italic">Questions</span></h2>
+        </div>
+
+        <details>
+          <summary>How do I order products from The Oil Jar?</summary>
+          <div class="accordion__body">
+            <p>Browse our <a href="/catalog/">Apothecary Catalogue</a>, open any product, and click <strong>Enquire on Website</strong> or <strong>Order on WhatsApp (082 573 2527)</strong>. Nicolette confirms availability, pricing, and collection or courier details directly with you.</p>
+          </div>
+        </details>
+
+        <details>
+          <summary>Where do your pure essential oils come from?</summary>
+          <div class="accordion__body">
+            <p>Our single essential oils are sourced through <strong>Oilgrow</strong> (<a href="https://oilgrow.co.za/" target="_blank" rel="noopener">oilgrow.co.za</a>), founded by Dr. Denise Olivier. Oilgrow works closely with South African farmers and backs its oils with Certificates of Analysis (CoAs) for purity and traceability. Read more on our <a href="/mentor/">Oilgrow &amp; Denise page</a>.</p>
+          </div>
+        </details>
+
+        <details>
+          <summary>How do personalised party workshops work?</summary>
+          <div class="accordion__body">
+            <p>You gather a group of friends, family, or colleagues in Pretoria, pick a date and theme (Blending, Perfume, or Anointing Oil), and Nicolette brings the entire hands-on blending bar to you. Every guest learns, has fun, and takes home their own labelled 10ml roller.</p>
+          </div>
+        </details>
+
+        <details>
+          <summary>Are your products safe for sensitive skin or children?</summary>
+          <div class="accordion__body">
+            <p>Our formulations use natural, honest ingredients and include clear dilution and safety notes on every label. Always patch test before first use, avoid undiluted essential oils on skin, and let Nicolette know if you are blending for children, pregnancy, or sensitive skin.</p>
+          </div>
+        </details>
+      </section>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,22 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Page Not Found | The Oil Jar"
+  description="This page could not be found. Return to The Oil Jar home page or browse our botanical apothecary catalogue."
+>
+  <section class="section text-center">
+    <div class="container container--narrow">
+      <img src="/assets/logo/logo-mark.svg" alt="The Oil Jar mark" width="76" height="102" style="margin:0 auto var(--space-5);" />
+      <h1>Page not <span class="serif-italic">found</span></h1>
+      <p class="lead">
+        Sorry, we could not find that page. Let us guide you back to our apothecary shelf or upcoming Pretoria workshops.
+      </p>
+      <div class="btn-group mt-5" style="justify-content:center;">
+        <a class="btn btn--primary" href="/">Back to Home</a>
+        <a class="btn btn--secondary" href="/catalog/">Browse Catalogue</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

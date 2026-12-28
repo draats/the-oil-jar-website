@@ -1,0 +1,37 @@
+---
+import SEO from '../components/SEO.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import '../styles/fonts.css';
+import '../styles/tokens.css';
+import '../styles/styles.css';
+
+interface Props {
+  title: string;
+  description: string;
+  image?: string;
+  whatsappText?: string;
+}
+
+const { title, description, image, whatsappText } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en-ZA">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <SEO title={title} description={description} image={image} />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to main content</a>
+    <Header activePath={Astro.url.pathname} />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer whatsappText={whatsappText} />
+    <script>
+      import '../scripts/main.ts';
+    </script>
+  </body>
+</html>

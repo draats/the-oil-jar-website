@@ -1,0 +1,20 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "montserrat",
+        "createdAt": "2026-12-28T07:29:14.754Z",
+        "reason": "Pinned in official Brand Style Guide and physical product labels"
+      },
+      {
+        "rule": "overused-font",
+        "value": "lato",
+        "createdAt": "2026-12-28T07:29:14.857Z",
+        "reason": "Pinned in official Brand Style Guide and physical product labels"
+      }
+    ]
+  }
+}

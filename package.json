@@ -1,0 +1,19 @@
+{
+  "name": "the-oil-jar-website",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "description": "The Oil Jar — Handcrafted botanical essential oils, wellness rollers, natural skincare, artisan soaps & workshops in Pretoria, South Africa.",
+  "scripts": {
+    "dev": "astro dev",
+    "start": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.2.1",
+    "astro": "^5.4.0",
+    "zod": "^3.24.2"
+  }
+}
