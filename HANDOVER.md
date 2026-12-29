@@ -126,7 +126,13 @@ git push origin main
 - [ ] Add **Instagram / Facebook** links once the accounts are confirmed
 - [ ] **Concept to flesh out: Virtual Blending Experience & Futuristic Oil Reel** *(build for the website first, then reuse on a touchscreen at the Safari Nursery market display)*:
   - Combine a **looping 15–30s "what's in your hand" reel** (floating amber bottles, pipettes & golden oil drops converging into a finished blend) with an **interactive Virtual Blending Bar** (pick Perfume, Anointing Oil, or Wellness Blend, tap oils to "drop" into a jar, see the scent/mood profile)
-  - End with a clear call-to-action: *"Love this blend? Book a real workshop or send it to Nicolette on WhatsApp"*
+  - **Saved example concept image:** `concepts/perfume-reel-concept.jpg` *(sunlit morning forest, futuristic yet natural, calming, joyful & playful)*
+  - **Example storyboard (Perfume — Lavender, Jasmine & Mint):**
+    1. Start with the **fresh plant parts** — mint leaf, lavender flower/sprig, and jasmine blossom — floating in golden morning forest light
+    2. Each botanical is gently **squeezed/distilled into a glowing essential oil drop** via minimalist glass pipettes
+    3. The three drops **converge into a luminous synergy "art" ribbon** (conveying harmony, music & feeling)
+    4. The synergy blend joins a **clear carrier oil ribbon** and pours into the finished **amber perfume bottle**
+    5. End with a clear call-to-action: *"Love this blend? Book a real workshop or buy the perfume at the market."*
   - Keep visuals cohesive with The Oil Jar's *Botanical Apothecary* palette (Warm Cream / Deep Forest / Golden Oil) with a sleek, modern futuristic touch
 
 ---
