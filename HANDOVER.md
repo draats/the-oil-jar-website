@@ -124,6 +124,10 @@ git push origin main
 - [ ] Add online checkout / payment gateway (**Payfast** or **Yoco**) when ready
 - [ ] Set up a **Google Business Profile** for Pretoria workshops & local searches
 - [ ] Add **Instagram / Facebook** links once the accounts are confirmed
+- [ ] **Concept to flesh out: Virtual Blending Experience & Futuristic Oil Reel** *(build for the website first, then reuse on a touchscreen at the Safari Nursery market display)*:
+  - Combine a **looping 15–30s "what's in your hand" reel** (floating amber bottles, pipettes & golden oil drops converging into a finished blend) with an **interactive Virtual Blending Bar** (pick Perfume, Anointing Oil, or Wellness Blend, tap oils to "drop" into a jar, see the scent/mood profile)
+  - End with a clear call-to-action: *"Love this blend? Book a real workshop or send it to Nicolette on WhatsApp"*
+  - Keep visuals cohesive with The Oil Jar's *Botanical Apothecary* palette (Warm Cream / Deep Forest / Golden Oil) with a sleek, modern futuristic touch
 
 ---
 
