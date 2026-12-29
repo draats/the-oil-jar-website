@@ -99,6 +99,10 @@ git push origin main
   - [ ] **Product testimonials** → display on `/catalog/` (rollers, skincare, soaps & essential oils)
   - [ ] **General / featured testimonials** → 2–3 highlight quotes on the **Home page (`/`)** for instant trust
 - [ ] **Add a Blog / Journal section with articles by Nicolette** (e.g. `/journal/` or `/blog/` with practical, calm guides on essential oil blending, workshop experiences, and Nicolette's natural wellness tips — great for SEO & building trust)
+- [ ] **Add Legal & Compliance pages** (linked from the footer before launch):
+  - [ ] **Privacy Policy (POPIA-compliant)** → `/privacy/` (Section 18 notice, data subject rights, Information Officer details, WhatsApp/enquiry forms & offshore services)
+  - [ ] **Terms of Service** → `/terms/` (orders, workshops, cancellations & intellectual property)
+  - [ ] **Non-medical / aromatherapy disclaimer** (clarifying oils, rollers & skincare are cosmetic/aromatherapy products, not medical advice or treatment)
 
 ### To-Do List 2: Design & Structure Decisions
 - [ ] Confirm **Multi-page vs. One-page layout** *(Recommendation below: keep separate pages)*
