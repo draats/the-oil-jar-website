@@ -103,6 +103,7 @@ git push origin main
   - [ ] **Privacy Policy (POPIA-compliant)** → `/privacy/` (Section 18 notice, data subject rights, Information Officer details, WhatsApp/enquiry forms & offshore services)
   - [ ] **Terms of Service** → `/terms/` (orders, workshops, cancellations & intellectual property)
   - [ ] **Non-medical / aromatherapy disclaimer** (clarifying oils, rollers & skincare are cosmetic/aromatherapy products, not medical advice or treatment)
+- [ ] **Add a Markets / In-Person Stockist section** (e.g. on `/`, `/catalog/` or `/contact/`): mention that **limited stock** is available at the **market at Safari Nursery (Lynnwood Road/Street, Pretoria)** — an unmanned display where customers can browse, pay, and collect products on display directly *(confirm exact market/stall name & trading hours before publishing)*
 
 ### To-Do List 2: Design & Structure Decisions
 - [ ] Confirm **Multi-page vs. One-page layout** *(Recommendation below: keep separate pages)*
