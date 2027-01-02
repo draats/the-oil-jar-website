@@ -114,7 +114,8 @@ git push origin main
   - [ ] Drop in **CIPC `(Pty) Ltd` registration number** in `/privacy/` and `/terms/` once registration completes
   - [ ] Register **Nicolette Raats as Information Officer** (free on SA Information Regulator eServices portal) & add short **PAIA Manual** link
   - [x] **Cell/WhatsApp anti-scraping applied** (raw digits removed from all HTML & SEO schema; WhatsApp buttons assemble the link via JS on click)
-- [ ] **Add a Markets / In-Person Stockist section** (e.g. on `/`, `/catalog/` or `/contact/`): mention that **limited stock** is available at the **market at Safari Nursery (Lynnwood Road/Street, Pretoria)** — an unmanned display where customers can browse, pay, and collect products on display directly *(confirm exact market/stall name & trading hours before publishing)*
+- [x] **Add a Markets / In-Person Stockist section** (added on `/`, `/catalog/`, and `/contact/`): limited stock at the **market at Safari Nursery (Lynnwood Road, Pretoria)** — unmanned pay-and-collect display
+  - [ ] Confirm & drop in exact stall/market name and trading hours in `src/pages/index.astro` before launch
 
 ### To-Do List 2: Design & Structure Decisions
 - [ ] Confirm **Multi-page vs. One-page layout** *(Recommendation below: keep separate pages)*
