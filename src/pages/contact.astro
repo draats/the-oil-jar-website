@@ -77,6 +77,18 @@ import BaseLayout from '../layouts/BaseLayout.astro';
               </div>
             </div>
 
+            <div class="field field--checkbox">
+              <div class="checkbox-row">
+                <input type="checkbox" id="enquiry-consent" name="popia_consent" value="yes" required data-error="consent-error" />
+                <label for="enquiry-consent">
+                  I agree to <strong>The Oil Jar</strong> using these details to respond to my enquiry in line with the <a href="/privacy/">Privacy Policy (POPIA)</a>. *
+                </label>
+              </div>
+              <div id="consent-error" class="error-msg">
+                <span role="img" aria-label="Error">!</span> Please tick the consent box so we may reply to your enquiry.
+              </div>
+            </div>
+
             <button type="submit" class="btn btn--primary">Send Enquiry</button>
             <div id="form-status" class="form-status" hidden role="status" aria-live="polite"></div>
           </form>

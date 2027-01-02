@@ -30,8 +30,10 @@ Every page lives inside `src/pages/` and shares the same header, footer, logo, a
 | `/workshops/` | `src/pages/workshops.astro` | The 3 core Pretoria workshops + personalised Tupperware-style party workshops |
 | `/about/` | `src/pages/about.astro` | Nicolette's story (physiotherapist & founder) — portrait & story placeholders ready |
 | `/mentor/` | `src/pages/mentor.astro` | Interview feature honouring Dr. Denise Olivier & **Oilgrow** (`https://oilgrow.co.za/`) |
-| `/contact/` | `src/pages/contact.astro` | Enquiry form (`/api/contact.php`), pre-filled product/workshop requests & WhatsApp details |
+| `/contact/` | `src/pages/contact.astro` | Enquiry form (`/api/contact.php`) with POPIA consent, pre-filled requests & WhatsApp details |
 | `/brand-kit/` | `src/pages/brand-kit.astro` | Polished SVG logo download studio (SVG + PNG exports & small-print previews) |
+| `/privacy/` | `src/pages/privacy.astro` | POPIA-aligned Privacy Policy (Information Officer: Nicolette Raats, no tracking cookies) |
+| `/terms/` | `src/pages/terms.astro` | Terms of Use, 48-hour workshop cancellation policy & Cosmetic / Non-Medical Disclaimer |
 | `/404.html` | `src/pages/404.astro` | Friendly "page not found" page wired into `public/.htaccess` |
 
 ---
@@ -99,10 +101,14 @@ git push origin main
   - [ ] **Product testimonials** → display on `/catalog/` (rollers, skincare, soaps & essential oils)
   - [ ] **General / featured testimonials** → 2–3 highlight quotes on the **Home page (`/`)** for instant trust
 - [ ] **Add a Blog / Journal section with articles by Nicolette** (e.g. `/journal/` or `/blog/` with practical, calm guides on essential oil blending, workshop experiences, and Nicolette's natural wellness tips — great for SEO & building trust)
-- [ ] **Add Legal & Compliance pages** (linked from the footer before launch):
-  - [ ] **Privacy Policy (POPIA-compliant)** → `/privacy/` (Section 18 notice, data subject rights, Information Officer details, WhatsApp/enquiry forms & offshore services)
-  - [ ] **Terms of Service** → `/terms/` (orders, workshops, cancellations & intellectual property)
-  - [ ] **Non-medical / aromatherapy disclaimer** (clarifying oils, rollers & skincare are cosmetic/aromatherapy products, not medical advice or treatment)
+- [x] **Add Legal & Compliance pages** (linked from the footer + POPIA consent checkbox on `/contact/`):
+  - [x] **Privacy Policy (POPIA-compliant)** → `/privacy/` (Information Officer: Nicolette Raats, no tracking cookies)
+  - [x] **Terms of Service & 48-hour workshop cancellation policy** → `/terms/`
+  - [x] **Cosmetic / aromatherapy & non-medical disclaimer** (clarifying 20 years' past physiotherapy experience; not currently practising or registered)
+- [ ] **Legal admin follow-ups (before/after launch):**
+  - [ ] Drop in **CIPC `(Pty) Ltd` registration number** in `/privacy/` and `/terms/` once registration completes
+  - [ ] Register **Nicolette Raats as Information Officer** (free on SA Information Regulator eServices portal) & add short **PAIA Manual** link
+  - [ ] Decide **cell/WhatsApp number anti-scraping approach** (dedicated WhatsApp Business SIM vs. hiding raw number from public HTML)
 - [ ] **Add a Markets / In-Person Stockist section** (e.g. on `/`, `/catalog/` or `/contact/`): mention that **limited stock** is available at the **market at Safari Nursery (Lynnwood Road/Street, Pretoria)** — an unmanned display where customers can browse, pay, and collect products on display directly *(confirm exact market/stall name & trading hours before publishing)*
 
 ### To-Do List 2: Design & Structure Decisions

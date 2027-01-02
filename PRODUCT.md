@@ -3,7 +3,7 @@
 ## Product Identity
 - **Business Name:** The Oil Jar (`https://theoiljar.co.za`)
 - **Location:** Pretoria, Gauteng, South Africa
-- **Founder:** Nicolette (qualified physiotherapist passionate about natural, gentle ways of supporting family and friends)
+- **Founder:** Nicolette Raats (20 years' past experience in physiotherapy — not currently practising or registered with any regulatory body; passionate about natural, gentle ways of supporting family and friends)
 - **Trusted Mentor & Supplier:** Dr. Denise Olivier, co-founder of **Oilgrow** (`https://oilgrow.co.za/`), providing pure South African essential oils backed by Certificates of Analysis (CoAs) for purity and traceability.
 - **Faith & Values Anchor:** *Psalm 46:10* (*"Be still, and know that I am God"*). Appears subtly and consistently across product labels and brand touchpoints.
 - **Primary Contact / WhatsApp:** `082 573 2527` (`https://wa.me/27825732527`)
