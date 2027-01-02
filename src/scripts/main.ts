@@ -5,10 +5,20 @@
  * contact form submit to /api/contact.php with WhatsApp fallback, and PNG logo export.
  */
 
-const WHATSAPP_NUMBER = '27825732527';
+// Phone number assembled on click to keep raw digits out of public HTML & scrapeable bundles
+const WA_CODES = [50, 55, 56, 50, 53, 55, 51, 50, 53, 50, 55];
 
 const waLink = (text: string) =>
-  `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
+  `https://wa.me/${String.fromCharCode(...WA_CODES)}?text=${encodeURIComponent(text)}`;
+
+document.addEventListener('click', (e) => {
+  const target = e.target as HTMLElement | null;
+  const trigger = target?.closest<HTMLElement>('[data-wa-text]');
+  if (!trigger) return;
+  e.preventDefault();
+  const text = trigger.dataset.waText || 'Hi Nicolette! I would love to enquire about The Oil Jar.';
+  window.open(waLink(text), '_blank', 'noopener,noreferrer');
+});
 
 const escapeHtml = (str: string) =>
   String(str ?? '')
@@ -165,7 +175,7 @@ if (dialog) {
 
     const waAnchor = dialog.querySelector<HTMLAnchorElement>('#dialog-whatsapp');
     if (waAnchor) {
-      waAnchor.href = waLink(`Hi Nicolette! I would like to enquire about ${label} from The Oil Jar.`);
+      waAnchor.dataset.waText = `Hi Nicolette! I would like to enquire about ${label} from The Oil Jar.`;
     }
 
     dialog.showModal();
@@ -343,9 +353,7 @@ if (enquiryForm) {
     const item = String(formData.get('item') || '').trim();
     const msg = String(formData.get('message') || '').trim();
 
-    const waSummary = waLink(
-      `Hi Nicolette! (${type}${item ? ': ' + item : ''})\nFrom: ${name}\n\n${msg}`
-    );
+    const waMessageText = `Hi Nicolette! (${type}${item ? ': ' + item : ''})\nFrom: ${name}\n\n${msg}`;
 
     try {
       const res = await fetch(enquiryForm.action, { method: 'POST', body: formData });
@@ -354,7 +362,7 @@ if (enquiryForm) {
         const data = await res.json();
         if (data.ok && statusBox) {
           statusBox.className = 'form-status form-status--success';
-          statusBox.innerHTML = `<strong>Enquiry sent!</strong> ${escapeHtml(data.message)}<br><br>Prefer an instant chat? <a href="${waSummary}" target="_blank" rel="noopener"><strong>Send via WhatsApp</strong></a>`;
+          statusBox.innerHTML = `<strong>Enquiry sent!</strong> ${escapeHtml(data.message)}<br><br>Prefer an instant chat? <a href="/contact/" data-wa-text="${escapeHtml(waMessageText)}"><strong>Send via WhatsApp</strong></a>`;
           statusBox.hidden = false;
           enquiryForm.reset();
           return;
@@ -368,7 +376,7 @@ if (enquiryForm) {
           <strong>Preview mode:</strong> Once deployed to <em>theoiljar.co.za</em> with your <code>info@theoiljar.co.za</code> mailbox active, this form emails Nicolette automatically.<br><br>
           Right now, you can send this message straight to Nicolette on WhatsApp:
           <div style="margin-top:0.75rem;">
-            <a href="${waSummary}" target="_blank" rel="noopener" class="btn btn--whatsapp btn--sm">Send via WhatsApp (082 573 2527)</a>
+            <a href="/contact/" data-wa-text="${escapeHtml(waMessageText)}" class="btn btn--whatsapp btn--sm">Send via WhatsApp</a>
           </div>
         `;
         statusBox.hidden = false;

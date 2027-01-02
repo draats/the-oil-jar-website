@@ -108,7 +108,7 @@ git push origin main
 - [ ] **Legal admin follow-ups (before/after launch):**
   - [ ] Drop in **CIPC `(Pty) Ltd` registration number** in `/privacy/` and `/terms/` once registration completes
   - [ ] Register **Nicolette Raats as Information Officer** (free on SA Information Regulator eServices portal) & add short **PAIA Manual** link
-  - [ ] Decide **cell/WhatsApp number anti-scraping approach** (dedicated WhatsApp Business SIM vs. hiding raw number from public HTML)
+  - [x] **Cell/WhatsApp anti-scraping applied** (raw digits removed from all HTML & SEO schema; WhatsApp buttons assemble the link via JS on click)
 - [ ] **Add a Markets / In-Person Stockist section** (e.g. on `/`, `/catalog/` or `/contact/`): mention that **limited stock** is available at the **market at Safari Nursery (Lynnwood Road/Street, Pretoria)** — an unmanned display where customers can browse, pay, and collect products on display directly *(confirm exact market/stall name & trading hours before publishing)*
 
 ### To-Do List 2: Design & Structure Decisions

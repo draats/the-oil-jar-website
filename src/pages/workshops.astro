@@ -27,7 +27,7 @@ import { workshops } from '../data/workshops';
       <div class="grid-3">
         {workshops.map((w) => {
           const enquiryUrl = `/contact/?type=Workshop+Booking&item=${encodeURIComponent(w.title)}`;
-          const waUrl = `https://wa.me/27825732527?text=${encodeURIComponent(`Hi Nicolette! I would love to enquire about the "${w.title}" workshop.`)}`;
+          const waMessage = `Hi Nicolette! I would love to enquire about the "${w.title}" workshop.`;
           return (
             <article class="card">
               <img class="card__img" src={w.image} alt={w.title} loading="lazy" width="600" height="450" />
@@ -47,7 +47,7 @@ import { workshops } from '../data/workshops';
                 </ul>
                 <div class="card__footer btn-group">
                   <a href={enquiryUrl} class="btn btn--primary btn--sm">{w.ctaLabel}</a>
-                  <a href={waUrl} target="_blank" rel="noopener" class="btn btn--secondary btn--sm">WhatsApp</a>
+                  <a href="/contact/" data-wa-text={waMessage} class="btn btn--secondary btn--sm">WhatsApp</a>
                 </div>
               </div>
             </article>
@@ -71,7 +71,7 @@ import { workshops } from '../data/workshops';
           </p>
           <div class="btn-group mt-5">
             <a class="btn btn--gold" href="/contact/?type=Private+Party+Workshop&item=Personalised+Party+Workshop">Plan Your Party</a>
-            <a class="btn btn--ghost-light" href="https://wa.me/27825732527?text=Hi%20Nicolette!%20I%20would%20love%20to%20host%20a%20personalised%20Oil%20Jar%20party%20workshop." target="_blank" rel="noopener">Chat on WhatsApp</a>
+            <a class="btn btn--ghost-light" href="/contact/" data-wa-text="Hi Nicolette! I would love to host a personalised Oil Jar party workshop.">Chat on WhatsApp</a>
           </div>
         </div>
         <div class="split__media">
@@ -106,7 +106,7 @@ import { workshops } from '../data/workshops';
         Seats are kept intentionally small so every guest receives personal attention. Message Nicolette directly for upcoming dates and RSVP details (bookings typically close 2 days before each session).
       </p>
       <div class="btn-group mt-5" style="justify-content:center;">
-        <a class="btn btn--whatsapp" href="https://wa.me/27825732527?text=Hi%20Nicolette!%20Please%20send%20me%20the%20upcoming%20workshop%20dates%20in%20Pretoria." target="_blank" rel="noopener">Get Upcoming Dates on WhatsApp</a>
+        <a class="btn btn--whatsapp" href="/contact/" data-wa-text="Hi Nicolette! Please send me the upcoming workshop dates in Pretoria.">Get Upcoming Dates on WhatsApp</a>
         <a class="btn btn--secondary" href="/contact/?type=Workshop+Booking">Send an Enquiry</a>
       </div>
     </div>
