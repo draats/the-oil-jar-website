@@ -2,9 +2,12 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ProductCard from '../components/ProductCard.astro';
 import ProductDialog from '../components/ProductDialog.astro';
+import TestimonialsSection from '../components/TestimonialsSection.astro';
 import { products, featuredProducts } from '../data/products';
+import { getTestimonialsByCategory } from '../data/testimonials';
 
 const totalCount = products.length;
+const homeTestimonials = getTestimonialsByCategory('general');
 ---
 
 <BaseLayout
@@ -222,6 +225,14 @@ const totalCount = products.length;
       </div>
     </div>
   </section>
+
+  <!-- General Client Testimonials -->
+  <TestimonialsSection
+    heading="Kind words from"
+    headingAccent="our Pretoria community"
+    intro="Honest notes from families, workshop guests, and returning customers."
+    items={homeTestimonials}
+  />
 
   <!-- Final CTA Band -->
   <section class="section section--alt text-center">

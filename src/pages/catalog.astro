@@ -2,9 +2,12 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ProductCard from '../components/ProductCard.astro';
 import ProductDialog from '../components/ProductDialog.astro';
+import TestimonialsSection from '../components/TestimonialsSection.astro';
 import { products } from '../data/products';
+import { getTestimonialsByCategory } from '../data/testimonials';
 
 const totalCount = products.length;
+const productTestimonials = getTestimonialsByCategory('product');
 ---
 
 <BaseLayout
@@ -45,6 +48,7 @@ const totalCount = products.length;
         Showing {totalCount} products
       </p>
 
+      <h2 class="visually-hidden">Browse all products</h2>
       <div id="catalog-grid" class="grid-products">
         {products.map((product) => (
           <ProductCard product={product} />
@@ -62,6 +66,14 @@ const totalCount = products.length;
       </div>
     </div>
   </section>
+
+  <TestimonialsSection
+    heading="Loved on"
+    headingAccent="Pretoria shelves"
+    intro="Notes from customers using our rollers, skincare serums, soaps, and pure Oilgrow oils at home."
+    items={productTestimonials}
+    altBackground={true}
+  />
 
   <ProductDialog />
 </BaseLayout>

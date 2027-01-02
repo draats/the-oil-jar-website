@@ -1,0 +1,7 @@
+﻿id,category,author,location,context,quote,featured,published,isPlaceholder
+gen-1,general,Sample Client A,Pretoria East,Returning Customer,"Every bottle feels thoughtful and honest. The labels are clear, the scents are never overpowering, and Nicolette always takes the time to explain how to use each blend safely.",true,true,true
+gen-2,general,Sample Client B,Lynnwood · Pretoria,Family Gift Order,"I love knowing the essential oils come from Oilgrow with real purity testing behind them. The Oil Jar has become my favourite place for calm, meaningful gifts.",true,true,true
+work-1,workshop,Sample Guest C,Kolonnade Workshop,Make Your Own Perfume Roller,"Such a relaxed, joyful morning! Smelling the different top, middle, and base notes together made blending feel effortless, and I still wear my custom roller every day.",false,true,true
+work-2,workshop,Sample Host D,Pretoria North,Personalised Party Workshop,"We hosted Nicolette around our dining table for a ladies' morning. Everyone laughed, learned something practical, and walked away with their own labelled 10ml blend.",false,true,true
+prod-1,product,Sample Customer E,Pretoria,Anti-Ageing Skin Serum,"A few drops before bed leaves my skin feeling soft and nourished without feeling heavy. I appreciate the short, transparent ingredient list.",false,true,true
+prod-2,product,Sample Customer F,Centurion,Calm & Sleep Rollers,"Our evening routine feels so much quieter now. Gentle, natural aroma and lovely amber glass packaging that fits neatly on the bedside table.",false,true,true

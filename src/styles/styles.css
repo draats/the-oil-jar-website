@@ -1214,7 +1214,7 @@ dialog::backdrop {
 
 .dialog-warning {
   padding: 0.75rem 0.95rem;
-  background: var(--color-emerald);
+  background: var(--color-ink);
   color: var(--color-cream);
   border-radius: var(--radius-sm);
   font-size: 0.85rem;
@@ -1377,6 +1377,156 @@ dialog::backdrop {
   background: var(--color-cream-alt);
   padding: 0.1rem 0.35rem;
   border-radius: 4px;
+}
+
+/* ==========================================================================
+   Testimonials & Nicolette's Journal (Blog)
+   ========================================================================== */
+.testimonials-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: var(--space-5);
+}
+
+.testimonial-card {
+  margin: 0;
+  padding: var(--space-6);
+  background: var(--color-surface);
+  border: 1.5px solid var(--border-sage);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.testimonial-card__quote {
+  margin: 0;
+  font-family: var(--font-accent);
+  font-style: italic;
+  font-size: 1.06rem;
+  line-height: 1.65;
+  color: var(--color-ink);
+}
+
+.testimonial-card__meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--border-subtle);
+}
+
+.testimonial-card__meta strong {
+  font-family: var(--font-heading);
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-emerald);
+}
+
+.testimonial-card__meta span {
+  font-size: 0.85rem;
+  color: rgba(8, 51, 53, 0.78);
+}
+
+.journal-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+  gap: var(--space-6);
+}
+
+.journal-card__media {
+  display: block;
+  overflow: hidden;
+}
+
+.journal-card__meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin-bottom: var(--space-2);
+  font-size: 0.84rem;
+}
+
+.journal-card h2 {
+  font-size: 1.15rem;
+  margin-bottom: var(--space-3);
+}
+
+.journal-card__title {
+  color: var(--color-ink);
+  text-decoration: none;
+}
+
+.journal-card__title:hover {
+  color: var(--color-emerald);
+  text-decoration: underline;
+}
+
+.journal-back {
+  margin-bottom: var(--space-4);
+}
+
+.journal-back a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-family: var(--font-heading);
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-emerald);
+  text-decoration: none;
+}
+
+.journal-back a:hover {
+  color: var(--color-ink);
+  text-decoration: underline;
+}
+
+.journal-byline {
+  margin-top: var(--space-4);
+  margin-bottom: 0;
+  font-size: 0.9rem;
+  color: rgba(8, 51, 53, 0.8);
+}
+
+.journal-hero-figure {
+  margin: 0 0 var(--space-6);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1.5px solid var(--border-sage);
+  box-shadow: var(--shadow-md);
+}
+
+.journal-hero-figure img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.journal-body ol {
+  padding-left: 1.35rem;
+  margin: 0 0 var(--space-4);
+  display: grid;
+  gap: 0.5rem;
+}
+
+.author-card {
+  padding: var(--space-6);
+  background: var(--color-cream-alt);
+  border: 1.5px solid var(--border-sage);
+  border-radius: var(--radius-md);
+}
+
+.author-card h2 {
+  font-size: 1.2rem;
+  margin-bottom: var(--space-2);
 }
 
 .field :is(:user-valid, .user-valid-fallback) {

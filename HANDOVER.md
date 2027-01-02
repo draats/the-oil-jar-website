@@ -27,8 +27,9 @@ Every page lives inside `src/pages/` and shares the same header, footer, logo, a
 | :--- | :--- | :--- |
 | `/` | `src/pages/index.astro` | Home page overview, hero, featured products, workshop highlights, mentor teaser & trust strip |
 | `/catalog/` | `src/pages/catalog.astro` | Full browsable apothecary catalogue (30 products) with category filters & quick-view popup |
-| `/workshops/` | `src/pages/workshops.astro` | The 3 core Pretoria workshops + personalised Tupperware-style party workshops |
-| `/about/` | `src/pages/about.astro` | Nicolette's story (physiotherapist & founder) — portrait & story placeholders ready |
+| `/workshops/` | `src/pages/workshops.astro` | The 3 core Pretoria workshops, workshop testimonials & personalised party workshops |
+| `/journal/` | `src/pages/journal/index.astro` | Nicolette's Botanical Journal (Markdown blog posts in `src/content/journal/`) |
+| `/about/` | `src/pages/about.astro` | Nicolette's story (20 years' past physio experience) — portrait & story placeholders ready |
 | `/mentor/` | `src/pages/mentor.astro` | Interview feature honouring Dr. Denise Olivier & **Oilgrow** (`https://oilgrow.co.za/`) |
 | `/contact/` | `src/pages/contact.astro` | Enquiry form (`/api/contact.php`) with POPIA consent, pre-filled requests & WhatsApp details |
 | `/brand-kit/` | `src/pages/brand-kit.astro` | Polished SVG logo download studio (SVG + PNG exports & small-print previews) |
@@ -43,6 +44,8 @@ Every page lives inside `src/pages/` and shares the same header, footer, logo, a
 | File / Folder | Purpose |
 | :--- | :--- |
 | `catalog/products.csv` | **Excel spreadsheet** for all products, prices, categories, stock flags & featured picks |
+| `catalog/testimonials.csv` | **Excel spreadsheet** for client testimonials (`general`, `workshop`, `product`) |
+| `src/content/journal/` | **Markdown blog posts** for Nicolette's Journal (`/journal/`) — 1 `.md` file per article |
 | `src/data/workshops.ts` | Workshop titles, prices, venues & descriptions |
 | `public/assets/logo/` | Polished vector SVG logos (`logo-light.svg`, `logo-dark.svg`, badges, mark & favicon) |
 | `public/assets/images/` | Website photos (store Nicolette's portrait & real product photos here) |
@@ -96,11 +99,14 @@ git push origin main
 - [ ] Get **Dr. Denise Olivier's interview answers/quotes** for `src/pages/mentor.astro` (and remove the draft banner note)
 - [ ] Take/add **real product photos** in `public/assets/images/` and link them in `catalog/products.csv`
 - [ ] Finalise **ZAR prices & `inStock` status** for all 30 items in `catalog/products.csv`
-- [ ] **Add Client Testimonials (3 separate places):**
-  - [ ] **Workshops testimonials** → display on `/workshops/` (blending, perfume & anointing workshops + private party hosting feedback)
-  - [ ] **Product testimonials** → display on `/catalog/` (rollers, skincare, soaps & essential oils)
-  - [ ] **General / featured testimonials** → 2–3 highlight quotes on the **Home page (`/`)** for instant trust
-- [ ] **Add a Blog / Journal section with articles by Nicolette** (e.g. `/journal/` or `/blog/` with practical, calm guides on essential oil blending, workshop experiences, and Nicolette's natural wellness tips — great for SEO & building trust)
+- [x] **Set up Client Testimonials structure (`catalog/testimonials.csv` — Excel-friendly):**
+  - [x] **Workshops testimonials** → wired into `/workshops/`
+  - [x] **Product testimonials** → wired into `/catalog/`
+  - [x] **General / featured testimonials** → wired into Home page `/`
+  - [ ] Replace the 6 sample quotes in `catalog/testimonials.csv` with real customer quotes & set `isPlaceholder` to `false`
+- [x] **Build Nicolette's Blog / Journal (`/journal/`):**
+  - [x] Astro Content Collection (`src/content/journal/*.md`) with 2 starter articles, SEO metadata, author card & navigation link
+  - [ ] Add Nicolette's own articles as `.md` files in `src/content/journal/` whenever ready
 - [x] **Add Legal & Compliance pages** (linked from the footer + POPIA consent checkbox on `/contact/`):
   - [x] **Privacy Policy (POPIA-compliant)** → `/privacy/` (Information Officer: Nicolette Raats, no tracking cookies)
   - [x] **Terms of Service & 48-hour workshop cancellation policy** → `/terms/`

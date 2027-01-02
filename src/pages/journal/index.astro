@@ -1,0 +1,79 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const posts = (await getCollection('journal', ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
+);
+
+const formatDate = (date: Date) =>
+  date.toLocaleDateString('en-ZA', {
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
+  });
+---
+
+<BaseLayout
+  title="Nicolette's Journal | Essential Oil & Natural Living Articles | The Oil Jar"
+  description="Calm, practical guides by Nicolette Raats on essential oil blending, Oilgrow purity, Pretoria workshops, and natural botanical living."
+  whatsappText="Hi Nicolette! I enjoyed reading your Journal on The Oil Jar website."
+>
+  <section class="page-hero">
+    <div class="container page-hero__inner">
+      <h1>Nicolette's <span class="serif-italic">Botanical Journal</span></h1>
+      <p class="lead">
+        Practical, unhurried notes on essential oil blending, honest purity, safe home habits, and stories from our Pretoria workshop table.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="journal-grid">
+        {posts.map((post) => (
+          <article class="card journal-card">
+            <a class="journal-card__media" href={`/journal/${post.id}/`}>
+              <img
+                class="card__img"
+                src={post.data.image}
+                alt={post.data.imageAlt}
+                loading="lazy"
+                width="600"
+                height="400"
+              />
+            </a>
+            <div class="card__body">
+              <div class="journal-card__meta">
+                <span class="card__meta">{post.data.category}</span>
+                <span class="muted tabular">{formatDate(post.data.pubDate)} · {post.data.readingTime}</span>
+              </div>
+              <h2>
+                <a class="journal-card__title" href={`/journal/${post.id}/`}>
+                  {post.data.title}
+                </a>
+              </h2>
+              <p class="muted">{post.data.description}</p>
+              <div class="card__footer">
+                <a class="btn btn--secondary btn--sm" href={`/journal/${post.id}/`}>Read Article</a>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--alt text-center">
+    <div class="container container--narrow">
+      <h2>Have a botanical question <span class="serif-italic">for Nicolette?</span></h2>
+      <p class="lead">
+        Wondering which essential oil suits your home or curious about hosting a blending morning in Pretoria? Send a question and it might even inspire a future Journal note.
+      </p>
+      <div class="btn-group mt-5" style="justify-content:center;">
+        <a class="btn btn--primary" href="/contact/">Ask Nicolette</a>
+        <a class="btn btn--secondary" href="/workshops/">Explore Workshops</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,82 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('journal', ({ data }) => !data.draft);
+  return posts.map((post) => ({
+    params: { slug: post.id },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+
+const formatDate = (date: Date) =>
+  date.toLocaleDateString('en-ZA', {
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
+  });
+---
+
+<BaseLayout
+  title={`${post.data.title} | The Oil Jar Journal`}
+  description={post.data.description}
+  image={post.data.image}
+  whatsappText={`Hi Nicolette! I just read "${post.data.title}" on The Oil Jar Journal.`}
+>
+  <article>
+    <header class="page-hero">
+      <div class="container container--narrow page-hero__inner" style="text-align:left;">
+        <p class="journal-back">
+          <a href="/journal/">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+            <span>Back to Nicolette's Journal</span>
+          </a>
+        </p>
+        <h1 style="margin-bottom:var(--space-3);">{post.data.title}</h1>
+        <p class="lead" style="margin-inline:0; max-width:62ch;">{post.data.description}</p>
+        <p class="journal-byline tabular">
+          By <strong>{post.data.author}</strong> · {post.data.category} · {formatDate(post.data.pubDate)} · {post.data.readingTime}
+        </p>
+      </div>
+    </header>
+
+    <section class="section">
+      <div class="container container--narrow">
+        <figure class="journal-hero-figure">
+          <img
+            src={post.data.image}
+            alt={post.data.imageAlt}
+            width="900"
+            height="560"
+            fetchpriority="high"
+          />
+        </figure>
+
+        <div class="legal-prose journal-body">
+          <Content />
+        </div>
+
+        <aside class="note-banner mt-6">
+          <strong>Gentle Reminder:</strong> Articles on The Oil Jar Journal are shared for cosmetic, aromatic, and general natural living inspiration only — not medical advice, diagnosis, or treatment. See our <a href="/terms/">Terms &amp; Disclaimer</a>.
+        </aside>
+
+        <div class="author-card mt-6">
+          <div>
+            <h2>Written by <span class="serif-italic">Nicolette Raats</span></h2>
+            <p class="muted" style="margin-bottom:var(--space-4);">
+              Founder of The Oil Jar in Pretoria and proud Oilgrow distributor, drawing on 20 years' past experience in physiotherapy <em>(not currently practising or registered)</em> to share calm, honest botanical living.
+            </p>
+            <div class="btn-group">
+              <a class="btn btn--primary btn--sm" href="/workshops/">Join a Pretoria Workshop</a>
+              <a class="btn btn--secondary btn--sm" href="/journal/">More Journal Articles</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </article>
+</BaseLayout>

@@ -1,6 +1,10 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import TestimonialsSection from '../components/TestimonialsSection.astro';
 import { workshops } from '../data/workshops';
+import { getTestimonialsByCategory } from '../data/testimonials';
+
+const workshopTestimonials = getTestimonialsByCategory('workshop');
 ---
 
 <BaseLayout
@@ -98,6 +102,13 @@ import { workshops } from '../data/workshops';
       </div>
     </div>
   </section>
+
+  <TestimonialsSection
+    heading="Stories from"
+    headingAccent="the workshop table"
+    intro="What guests and party hosts share after an afternoon of blending together."
+    items={workshopTestimonials}
+  />
 
   <section class="section section--alt text-center">
     <div class="container container--narrow">

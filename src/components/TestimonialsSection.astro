@@ -1,0 +1,43 @@
+---
+import type { Testimonial } from '../data/testimonials';
+
+interface Props {
+  heading: string;
+  headingAccent: string;
+  intro?: string;
+  items: Testimonial[];
+  altBackground?: boolean;
+}
+
+const { heading, headingAccent, intro, items, altBackground = false } = Astro.props;
+const hasSampleRows = items.some((t) => t.isPlaceholder);
+---
+
+{items.length > 0 && (
+  <section class:list={['section', { 'section--alt': altBackground }]}>
+    <div class="container">
+      <div class="section-header">
+        <h2>{heading} <span class="serif-italic">{headingAccent}</span></h2>
+        {intro && <p class="muted">{intro}</p>}
+      </div>
+
+      {hasSampleRows && (
+        <div class="note-banner" style="max-width:68ch; margin:0 auto var(--space-5);">
+          <strong>Sample Testimonial Slots:</strong> Edit <code>catalog/testimonials.csv</code> in Excel to drop in real client quotes and set <code>isPlaceholder</code> to <code>false</code> — this notice will disappear automatically.
+        </div>
+      )}
+
+      <div class="testimonials-grid">
+        {items.map((t) => (
+          <figure class="testimonial-card">
+            <blockquote class="testimonial-card__quote">“{t.quote}”</blockquote>
+            <figcaption class="testimonial-card__meta">
+              <strong>{t.author}</strong>
+              <span>{[t.context, t.location].filter(Boolean).join(' · ')}</span>
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+  </section>
+)}
