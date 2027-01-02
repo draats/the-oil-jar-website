@@ -32,7 +32,6 @@ Every page lives inside `src/pages/` and shares the same header, footer, logo, a
 | `/about/` | `src/pages/about.astro` | Nicolette's story (20 years' past physio experience) — portrait & story placeholders ready |
 | `/mentor/` | `src/pages/mentor.astro` | Interview feature honouring Dr. Denise Olivier & **Oilgrow** (`https://oilgrow.co.za/`) |
 | `/contact/` | `src/pages/contact.astro` | Enquiry form (`/api/contact.php`) with POPIA consent, pre-filled requests & WhatsApp details |
-| `/brand-kit/` | `src/pages/brand-kit.astro` | Polished SVG logo download studio (SVG + PNG exports & small-print previews) |
 | `/privacy/` | `src/pages/privacy.astro` | POPIA-aligned Privacy Policy (Information Officer: Nicolette Raats, no tracking cookies) |
 | `/terms/` | `src/pages/terms.astro` | Terms of Use, 48-hour workshop cancellation policy & Cosmetic / Non-Medical Disclaimer |
 | `/404.html` | `src/pages/404.astro` | Friendly "page not found" page wired into `public/.htaccess` |
@@ -47,7 +46,7 @@ Every page lives inside `src/pages/` and shares the same header, footer, logo, a
 | `catalog/testimonials.csv` | **Excel spreadsheet** for client testimonials (`general`, `workshop`, `product`) |
 | `src/content/journal/` | **Markdown blog posts** for Nicolette's Journal (`/journal/`) — 1 `.md` file per article |
 | `src/data/workshops.ts` | Workshop titles, prices, venues & descriptions |
-| `public/assets/logo/` | Polished vector SVG logos (`logo-light.svg`, `logo-dark.svg`, badges, mark & favicon) |
+| `public/assets/logo/` | Polished vector SVG logos (`logo-light.svg`, `logo-dark.svg`, badges, mark & favicon) — used by the site and kept as your local brand reference alongside `DESIGN.md` and `reference/brand-kit.astro` |
 | `public/assets/images/` | Website photos (store Nicolette's portrait & real product photos here) |
 | `PRODUCT.md` | Business identity, audience, tone of voice & SA/UK English rules |
 | `DESIGN.md` | Official *Botanical Apothecary* colours, typography & layout guidelines |
